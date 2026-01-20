@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Paa Otoo - Portfolio</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+     /* Global reset and typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #222; /* Dark background */
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Links Styling */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover {
+    color: #ffeb3b; /* Yellow hover */
+}
+
+/* Layout and container */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Navbar Styling */
+.navbar {
+    width: 100%;
+    background-color: #000; /* Black navbar */
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.navbar a {
+    color: #ffeb3b; /* Yellow links */
+    font-weight: bold;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #fff; /* White on hover */
+}
+
+.navbar .hamburger {
+    display: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.navbar-links {
+    display: flex;
+    justify-content: space-around;
+    flex-grow: 1;
+}
+
+.navbar-links.responsive {
+    display: block;
+}
+
+/* Main Header Section */
+.main-container {
+    width: 100%;
+    padding: 4rem 2rem;
+    text-align: center;
+    background: linear-gradient(45deg, #ffeb3b, #f57c00); /* Yellow to Orange gradient */
+    color: #000;
+    border-bottom: 10px solid #ff7043;
+    animation: fadeIn 2s ease-out;
+}
+
+.profile .name p {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    animation: slideInFromLeft 1s ease-out;
+}
+
+.profile .description p {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: #d1d1d1;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+/* About Me Section */
+section {
+    width: 80%;
+    max-width: 900px;
+    margin: 3rem 0;
+    text-align: center;
+    animation: fadeInUp 2s ease-out;
+}
+
+section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #ffeb3b; /* Yellow for headings */
+}
+
+section p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+    color: #eee; /* Lighter color text */
+    margin-bottom: 1.5rem;
+}
+
+/* Skills Section */
+.skills ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skills li {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.skills li i {
+    margin-right: 10px;
+    color: #ffeb3b; /* Yellow for icons */
+}
+
+/* Projects Section */
+.projects .project {
+    background-color: #222;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    margin: 1.5rem 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projects .project:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.projects .project p {
+    font-size: 1.3rem;
+    color: #ffeb3b; /* Yellow text for project title */
+}
+
+.projects .project a {
+    color: #ff7043; /* Coral links */
+    font-weight: bold;
+    margin-top: 10px;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.projects .project a:hover {
+    color: #fff; /* White on hover */
+}
+
+/* Testimonials Section */
+.testimonials {
+    background-color: #000;
+    width: 80%;
+    max-width: 900px;
+    margin: 3rem 0;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.testimonials h2 {
+    font-size: 2rem;
+    color: #ffeb3b; /* Yellow for testimonials heading */
+    margin-bottom: 1rem;
+}
+
+.testimonials p {
+    font-size: 1.1rem;
+    color: #eee;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+/* Achievements Section */
+.achievements {
+    background-color: #222;
+    width: 80%;
+    max-width: 900px;
+    margin: 3rem 0;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.achievements h2 {
+    font-size: 2rem;
+    color: #ffeb3b; /* Yellow for achievements heading */
+    margin-bottom: 1rem;
+}
+
+.achievements ul {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1rem;
+    color: #eee;
+}
+
+.achievements ul li {
+    margin-bottom: 1rem;
+}
+
+/* Contact Section */
+.contact ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.contact ul li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.contact ul li a {
+    color: #ffeb3b; /* Yellow links */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.contact ul li a:hover {
+    color: #fff; /* White on hover */
+}
+
+/* Footer Section */
+footer {
+    width: 100%;
+    background-color: #000; /* Black footer */
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.2);
+}
+
+footer a {
+    color: #ffeb3b; /* Yellow footer link */
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #fff; /* White on hover */
+}
+#typewriter{
+    color: #000;
+    border: 2px solid white ;
+    border-radius: 30px;
+   
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar .hamburger {
+        display: block;
+    }
+
+    .navbar-links.responsive {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    .navbar-links a {
+        padding: 1rem;
+        display: block;
+        margin: 0;
+    }
+
+    .projects .project {
+        width: 100%;
+        margin: 1rem 0;
+    }
+
+    .testimonials, .achievements {
+        width: 100%;
+        margin: 2rem 0;
+        padding: 1.5rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="navbar-links">
+                <a href="#profile">Profile</a>
+                <a href="#aboutme">About Me</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+
+        <!-- Main Header Section -->
+        <div class="main-container" id="main-header">
+            <div class="profile" id="profile">
+                <div class="name">
+                    <p>Emmanuel Paa Otoo</p>
+                </div>
+                <div class="description" id="description">
+                    <p id="typewriter">I am a student at KSTU</p>
+           
+                </div>
+            </div>
+        </div>
+
+        <!-- About Me Section -->
+        <section class="aboutme" id="aboutme">
+            <h2>About Me</h2>
+            <p>Hello, I'm Emmanuel Paa Otoo, a student at Koforidua Technical University (KSTU). I have a passion for programming and technology. My goal is to build applications that solve real-world problems. I enjoy challenges that push me to grow and learn new technologies.</p>
+            <p>I'm always excited to work with others and collaborate on impactful projects.</p>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills" id="skills">
+            <h2>Skills</h2>
+            <p>Here are the key technical skills I specialize in:</p>
+            <ul>
+                <li><i class="fas fa-laptop-code"></i> <strong>Frontend:</strong> React, HTML, CSS, JavaScript, TypeScript</li>
+                <li><i class="fas fa-server"></i> <strong>Backend:</strong> Node.js, Express, Django</li>
+                <li><i class="fas fa-database"></i> <strong>Databases:</strong> MongoDB, PostgreSQL, MySQL</li>
+                <li><i class="fas fa-cogs"></i> <strong>DevOps:</strong> Docker, Kubernetes, AWS</li>
+                <li><i class="fas fa-tools"></i> <strong>Tools:</strong> Git, GitHub, VS Code, Figma</li>
+            </ul>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <h2>Projects</h2>
+            <p>Here are some of the projects I have worked on:</p>
+            <div class="project">
+                <p>Business Portfolio</p>
+                <a href="#">View project</a>
+            </div>
+
+            <div class="project">
+                <p>Business Portfolio</p>
+                <a href="#">View project</a>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" id="testimonials">
+            <h2>Testimonials</h2>
+            <p>"Emmanuel is a brilliant problem solver. His passion for technology and attention to detail makes him an excellent developer!" - Alex, Senior Developer</p>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="achievements" id="achievements">
+            <h2>Achievements</h2>
+            <ul>
+                <li>Winner of KSTU Hackathon 2025</li>
+                <li>Completed Full Stack Web Development Course at XYZ Academy</li>
+                <li>Contributed to open-source projects on GitHub</li>
+            </ul>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2>Contact</h2>
+            <p>Feel free to get in touch with me via the following:</p>
+            <ul>
+                <li><a href="mailto:emmanuel@example.com"><i class="fas fa-envelope"></i> Email: emmanuel@example.com</a></li>
+                <li><a href="https://www.linkedin.com/in/emmanuel" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                <li><a href="https://github.com/emmanuel" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li><a href="https://twitter.com/emmanuel" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+            </ul>
+        </section>
+
+        <!-- Footer Section -->
+        <footer>
+            <p>&copy; 2026 Emmanuel Paa Otoo. All rights reserved.</p>
+            <a href="#profile">Back to Top</a>
+        </footer>
+    </div> <!-- End of container -->
+
+    <script>
+      // Typewriter script
+const textElement = document.getElementById("typewriter");
+const phrases = ["I am a student at KSTU", "I'm a programmer and problem solver."];
+let currentPhraseIndex = 0;  // Start with the first phrase
+let currentText = "";
+let deleting = false;  // Flag for deleting
+let charIndex = 0;  // Character index to track typing/deleting
+
+function typeWriter() {
+    const phrase = phrases[currentPhraseIndex];
+
+    if (deleting) {
+        // Delete the text one character at a time
+        currentText = currentText.slice(0, -1);
+    } else {
+        // Type the text one character at a time (ensure charIndex doesn't exceed the phrase length)
+        if (charIndex < phrase.length) {
+            currentText += phrase[charIndex];
+            charIndex++;
+        }
+    }
+
+    // Update the text element
+    textElement.textContent = currentText;
+
+    if (!deleting && charIndex === phrase.length) {
+        // Once full phrase is typed, wait a bit before starting to delete
+        setTimeout(() => {
+            deleting = true;
+            charIndex = 0;  // Reset char index to start deletion
+        }, 1000); // 1 second pause before deleting
+    } else if (deleting && currentText === "") {
+        // Once deletion is complete, switch to the next phrase
+        deleting = false;
+        currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;  // Cycle between the phrases
+    }
+}
+
+// Start the typewriter effect by calling it every 200ms (slightly slower)
+setInterval(typeWriter, 100);
+ 
+
+
+
+        function toggleMenu() {
+            var navbarLinks = document.querySelector('.navbar-links');
+            navbarLinks.classList.toggle('responsive');
+        }
+    </script>
+
+</body>
+</html>
